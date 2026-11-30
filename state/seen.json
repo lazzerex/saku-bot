@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-11-30",
+ "digest_date": "2026-12-01",
  "fails": {
   "blog": 0,
   "fcnews": 0,
@@ -10,7 +10,7 @@
   "x": 4,
   "youtube": 0
  },
- "heartbeat": "2026-11",
+ "heartbeat": "2026-12",
  "member_photos": {
   "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
   "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093/400_320_102400.jpg",
@@ -126,7 +126,8 @@
    "71987",
    "71993",
    "72001",
-   "72006"
+   "72006",
+   "72009"
   ],
   "fcnews": [
    "F02491",
