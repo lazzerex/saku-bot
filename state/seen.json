@@ -11,12 +11,18 @@
   "youtube": 0
  },
  "heartbeat": "2026-12",
+ "last_blog": {
+  "向井純葉": {
+   "date": "2026-12-08",
+   "id": 72093
+  }
+ },
  "member_photos": {
   "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
   "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093/400_320_102400.jpg",
   "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02/400_320_102400.jpg",
   "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d/400_320_102400.jpg",
-  "向井純葉": "https://sakurazaka46.com/images/14/24d/11122fe2212aa33484139fe7e68e8/400_320_102400.jpg",
+  "向井純葉": "https://sakurazaka46.com/images/14/24d/11122fe2212aa33484139fe7e68e8.jpg",
   "大園玲": "https://sakurazaka46.com/images/14/875/d45491a2b1fc5620c14859c758859/400_320_102400.jpg",
   "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632/400_320_102400.jpg",
   "守屋麗奈": "https://sakurazaka46.com/images/14/7fb/b278deb8d1a8e958f7eb85a7137ec/400_320_102400.jpg",
@@ -147,7 +153,8 @@
    "72074",
    "72077",
    "72089",
-   "72092"
+   "72092",
+   "72093"
   ],
   "fcnews": [
    "F02491",
