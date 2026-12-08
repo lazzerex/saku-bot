@@ -866,7 +866,9 @@ def build_blog_components(i, pings=""):
         f"**🌸 {who} • Blog Update**",
         f"### [{title_text}]({i['url']})",
     ]
-    header_block = {"type": 10, "content": "\n".join(header_lines)[:1000]}
+    if i.get("preview"):
+        header_lines.append(f"### > {i['preview']}")
+    header_block = {"type": 10, "content": "\n".join(header_lines)[:1500]}
 
     container_children = []
     if i.get("icon"):
@@ -879,9 +881,6 @@ def build_blog_components(i, pings=""):
         container_children.append(header_block)
 
     body_parts = []
-    if i.get("preview"):
-        body_parts.append(f"### > {i['preview']}")
-
     meta_lines = []
     if i.get("ts"):
         ts_dt = dt.datetime.fromisoformat(i["ts"])
