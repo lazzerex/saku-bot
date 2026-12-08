@@ -857,15 +857,13 @@ def send_post(url, content, embed, groups):
 FLAG = {"en": "🇬🇧 English · Title", "vi": "🇻🇳 Tiếng Việt · Tiêu đề"}
 
 
-def build_blog_components(i, pings="", first_group=None):
-    author_jp = i.get("author") or "Sakurazaka46 Member"
-    romaji = i.get("romaji") or next((rm for rm, kj in ROMAJI.items() if norm(kj) == norm(author_jp)), None)
+def build_blog_components(i, pings=""):
+    who = display_name(i["author"], romaji=i.get("romaji")) if i.get("author") else "Sakurazaka46 Member"
     raw_title = (i.get("title_raw") or "").strip()
     title_text = f"「{raw_title}」" if raw_title else "「無題」 (Untitled Post)"
 
     header_lines = [
-        f"**🌸 {author_jp}**",
-        f"-# {romaji} · Blog" if romaji else "-# Sakurazaka46 · Blog",
+        f"**🌸 {who} • Blog Update**",
         f"### [{title_text}]({i['url']})",
     ]
     header_block = {"type": 10, "content": "\n".join(header_lines)[:1000]}
@@ -882,7 +880,7 @@ def build_blog_components(i, pings="", first_group=None):
 
     body_parts = []
     if i.get("preview"):
-        body_parts.append(f"> {i['preview']}")
+        body_parts.append(f"### > {i['preview']}")
 
     meta_lines = []
     if i.get("ts"):
@@ -906,15 +904,8 @@ def build_blog_components(i, pings="", first_group=None):
     if body_parts:
         container_children.append({"type": 10, "content": "\n\n".join(body_parts)[:2500]})
 
-    gallery_items = None
-    if first_group:
-        gallery_items = [{"media": {"url": f"attachment://{f[0]}"}} for f in first_group]
-    elif i.get("thumb") and BP.get("mode", "upload") != "upload":
-        gallery_items = [{"media": {"url": i["thumb"]}}]
-
-    if gallery_items:
-        container_children.append({"type": 14, "divider": True, "spacing": 1})
-        container_children.append({"type": 12, "items": gallery_items})
+    if i.get("thumb") and BP.get("mode", "upload") != "upload":
+        container_children.append({"type": 12, "items": [{"media": {"url": i["thumb"]}}]})
 
     photo_count = len(i.get("images") or [])
     footer_bits = ["SakuBot"]
@@ -923,7 +914,7 @@ def build_blog_components(i, pings="", first_group=None):
     if i.get("tr"):
         footer_bits.append("auto-translated")
     footer_bits.append(f"[Read full post ↗]({i['url']})")
-    container_children.append({"type": 10, "content": "-# " + " · ".join(footer_bits)})
+    container_children.append({"type": 10, "content": "-# **" + " · ".join(footer_bits) + "**"})
 
     top = []
     if pings:
@@ -936,22 +927,9 @@ def build_blog_components(i, pings="", first_group=None):
     return top
 
 
-def build_gallery_components(group):
-    return [{
-        "type": 17,
-        "accent_color": 0xF19DB5,
-        "components": [{
-            "type": 12,
-            "items": [{"media": {"url": f"attachment://{f[0]}"}} for f in group],
-        }],
-    }]
-
-
 def send_blog_post(url, pings, i, groups):
-    first_group = groups[0] if groups else None
-    rest_groups = groups[1:] if len(groups) > 1 else []
     try:
-        send(url, files=first_group, components=build_blog_components(i, pings, first_group))
+        send(url, components=build_blog_components(i, pings))
     except requests.HTTPError as ex:
         code = ex.response.status_code if ex.response is not None else 0
         if code in (400, 403):
@@ -959,10 +937,10 @@ def send_blog_post(url, pings, i, groups):
             send_post(url, pings, build_embed(i, attach=bool(groups)), groups)
             return
         raise
-    for idx, g in enumerate(rest_groups, 2):
+    for idx, g in enumerate(groups, 1):
         time.sleep(1)
         try:
-            send(url, files=g, components=build_gallery_components(g))
+            send(url, None, files=g)
         except Exception as ex:
             print(f"[blog] photo batch {idx}/{len(groups)} failed after main message: {ex}")
 
@@ -986,7 +964,7 @@ def build_embed(i, attach=False):
 
         e["author"] = {"name": f"🌸 {who} • Blog Update"[:256]}
         if i.get("icon"):
-            e["author"]["icon_url"] = i["icon"]
+            e["thumbnail"] = {"url": i["icon"]}
 
         e["title"] = f"「{raw_title}」"[:256] if raw_title else "「無題」 (Untitled Post)"
 
