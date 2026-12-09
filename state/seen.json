@@ -15,6 +15,10 @@
   "向井純葉": {
    "date": "2026-12-08",
    "id": 72093
+  },
+  "村井優": {
+   "date": "2026-12-09",
+   "id": 72100
   }
  },
  "member_photos": {
@@ -33,7 +37,7 @@
   "山川宇衣": "https://sakurazaka46.com/images/14/1dc/e66ab7b6427674ef51699a7e65117/400_320_102400.jpg",
   "山田桃実": "https://sakurazaka46.com/images/14/8a5/1d6030c25a86927625295ca528458/400_320_102400.jpg",
   "幸阪茉里乃": "https://sakurazaka46.com/images/14/9e7/09cd4f14acbfcffa97253e38d07af/400_320_102400.jpg",
-  "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c/400_320_102400.jpg",
+  "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c.jpg",
   "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c/400_320_102400.jpg",
   "松本和子": "https://sakurazaka46.com/images/14/67a/41b41e50ef98ec4b9332cb2a78695/400_320_102400.jpg",
   "松田里奈": "https://sakurazaka46.com/images/14/d7e/ff291bacda3396d67792cd3daf483/400_320_102400.jpg",
@@ -154,7 +158,8 @@
    "72077",
    "72089",
    "72092",
-   "72093"
+   "72093",
+   "72100"
   ],
   "fcnews": [
    "F02491",
@@ -197,7 +202,8 @@
    "F02515",
    "F02516",
    "F02518",
-   "F02519"
+   "F02519",
+   "E00020"
   ],
   "news": [
    "E00705",
@@ -277,7 +283,8 @@
    "E00711",
    "E00712",
    "G00250",
-   "G00251"
+   "G00251",
+   "O100109"
   ],
   "ticket": [
    "16thSG_backslive",
@@ -343,7 +350,9 @@
    "yt:video:S2Ha5TMZ554",
    "yt:video:iqy9aHhjGm8",
    "yt:video:jc4KC435qxg",
-   "yt:video:oDi_tcCuDrA"
+   "yt:video:oDi_tcCuDrA",
+   "yt:video:eE-X-BdCS3c",
+   "yt:video:WNhVvUSer2M"
   ]
  },
  "yt_ids": {
