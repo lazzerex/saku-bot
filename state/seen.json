@@ -16,6 +16,10 @@
    "date": "2026-12-08",
    "id": 72093
   },
+  "山田桃実": {
+   "date": "2026-12-10",
+   "id": 72116
+  },
   "村井優": {
    "date": "2026-12-09",
    "id": 72100
@@ -35,7 +39,7 @@
   "山下瞳月": "https://sakurazaka46.com/images/14/b22/397481cd580ddc74276f5405b9bc8/400_320_102400.jpg",
   "山崎天": "https://sakurazaka46.com/images/14/c31/ce32b08beaae01d45a4df348d5509/400_320_102400.jpg",
   "山川宇衣": "https://sakurazaka46.com/images/14/1dc/e66ab7b6427674ef51699a7e65117/400_320_102400.jpg",
-  "山田桃実": "https://sakurazaka46.com/images/14/8a5/1d6030c25a86927625295ca528458/400_320_102400.jpg",
+  "山田桃実": "https://sakurazaka46.com/images/14/8a5/1d6030c25a86927625295ca528458.jpg",
   "幸阪茉里乃": "https://sakurazaka46.com/images/14/9e7/09cd4f14acbfcffa97253e38d07af/400_320_102400.jpg",
   "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c.jpg",
   "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c/400_320_102400.jpg",
@@ -159,7 +163,8 @@
    "72089",
    "72092",
    "72093",
-   "72100"
+   "72100",
+   "72116"
   ],
   "fcnews": [
    "F02491",
@@ -203,7 +208,8 @@
    "F02516",
    "F02518",
    "F02519",
-   "E00020"
+   "E00020",
+   "F02520"
   ],
   "news": [
    "E00705",
@@ -285,7 +291,10 @@
    "G00250",
    "G00251",
    "O100109",
-   "M02261"
+   "M02261",
+   "E00713",
+   "E00714",
+   "M02260"
   ],
   "ticket": [
    "16thSG_backslive",
