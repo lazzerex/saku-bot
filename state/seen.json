@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-12-09",
+ "digest_date": "2026-12-10",
  "fails": {
   "blog": 0,
   "fcnews": 0,
@@ -284,7 +284,8 @@
    "E00712",
    "G00250",
    "G00251",
-   "O100109"
+   "O100109",
+   "M02261"
   ],
   "ticket": [
    "16thSG_backslive",
@@ -352,7 +353,8 @@
    "yt:video:jc4KC435qxg",
    "yt:video:oDi_tcCuDrA",
    "yt:video:eE-X-BdCS3c",
-   "yt:video:WNhVvUSer2M"
+   "yt:video:WNhVvUSer2M",
+   "yt:video:pA2N14aCl2U"
   ]
  },
  "yt_ids": {
