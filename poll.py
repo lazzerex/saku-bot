@@ -25,7 +25,6 @@ WARN_AFTER = 12
 BLOG_PREVIEW = int(CFG.get("blog_preview_chars", 55))
 RUN_BUDGET = int(CFG.get("run_budget_seconds", 240))
 PHOTOS_TTL_DAYS = 14
-IS_COMPONENTS_V2 = 1 << 15
 JST = dt.timezone(dt.timedelta(hours=9))
 
 S = requests.Session()
@@ -758,36 +757,26 @@ def _with_query(url, param):
     return f"{url}&{param}" if "?" in url else f"{url}?{param}"
 
 
-def send(url, content=None, embed=None, embeds=None, files=None, components=None):
-    if components is not None:
-        target = _with_query(url, "with_components=true")
-        body = {
-            "username": "SakuBot",
-            "flags": IS_COMPONENTS_V2,
-            "components": components,
-            "allowed_mentions": {"parse": ["users", "roles"]},
-        }
-    else:
-        target = url
-        body = {
-            "username": "SakuBot",
-            "content": content or None,
-            "allowed_mentions": {"parse": ["users", "roles"]},
-        }
-        if embeds:
-            body["embeds"] = embeds
-        elif embed:
-            body["embeds"] = [embed]
+def send(url, content=None, embed=None, embeds=None, files=None):
+    body = {
+        "username": "SakuBot",
+        "content": content or None,
+        "allowed_mentions": {"parse": ["users", "roles"]},
+    }
+    if embeds:
+        body["embeds"] = embeds
+    elif embed:
+        body["embeds"] = [embed]
     for _ in range(3):
         if files:
             r = S.post(
-                target,
+                url,
                 data={"payload_json": json.dumps(body)},
                 files={f"files[{n}]": f for n, f in enumerate(files)},
                 timeout=60,
             )
         else:
-            r = S.post(target, json=body, timeout=TIMEOUT)
+            r = S.post(url, json=body, timeout=TIMEOUT)
         if r.status_code == 429:
             time.sleep(float(r.json().get("retry_after", 2)) + 0.5)
             continue
@@ -857,93 +846,6 @@ def send_post(url, content, embed, groups):
 FLAG = {"en": "🇬🇧 English · Title", "vi": "🇻🇳 Tiếng Việt · Tiêu đề"}
 
 
-def build_blog_components(i, pings=""):
-    who = display_name(i["author"], romaji=i.get("romaji")) if i.get("author") else "Sakurazaka46 Member"
-    raw_title = (i.get("title_raw") or "").strip()
-    title_text = f"「{raw_title}」" if raw_title else "「無題」 (Untitled Post)"
-
-    header_lines = [
-        f"**🌸 {who} • Blog Update**",
-        f"### [{title_text}]({i['url']})",
-    ]
-    if i.get("preview"):
-        header_lines.append(f"### > {i['preview']}")
-    header_block = {"type": 10, "content": "\n".join(header_lines)[:1500]}
-
-    container_children = []
-    if i.get("icon"):
-        container_children.append({
-            "type": 9,
-            "components": [header_block],
-            "accessory": {"type": 11, "media": {"url": i["icon"]}},
-        })
-    else:
-        container_children.append(header_block)
-
-    body_parts = []
-    meta_lines = []
-    if i.get("ts"):
-        ts_dt = dt.datetime.fromisoformat(i["ts"])
-        dt_str = ts_dt.strftime("%Y/%m/%d %H:%M JST")
-        meta_lines.append(f"🕒 **{dt_str}** (<t:{int(ts_dt.timestamp())}:R>)")
-    if i.get("prev"):
-        prev_date, gap = i["prev"]
-        meta_lines.append(f"↩️ Last post: **{prev_date}** ({gap})")
-    if meta_lines:
-        body_parts.append("\n".join(meta_lines))
-
-    short_flag = {"en": "🇬🇧 EN", "vi": "🇻🇳 VI"}
-    tr_lines = []
-    for lg, (t, _) in i.get("tr", {}).items():
-        if t:
-            tr_lines.append(f"{short_flag.get(lg, FLAG[lg])}: **{t}**")
-    if tr_lines:
-        body_parts.append("\n".join(tr_lines))
-
-    if body_parts:
-        container_children.append({"type": 10, "content": "\n\n".join(body_parts)[:2500]})
-
-    if i.get("thumb") and BP.get("mode", "upload") != "upload":
-        container_children.append({"type": 12, "items": [{"media": {"url": i["thumb"]}}]})
-
-    photo_count = len(i.get("images") or [])
-    footer_bits = ["SakuBot"]
-    if photo_count:
-        footer_bits.append(f"{photo_count} photo{'s' if photo_count != 1 else ''}")
-    if i.get("tr"):
-        footer_bits.append("auto-translated")
-    footer_bits.append(f"[Read full post ↗]({i['url']})")
-    container_children.append({"type": 10, "content": "-# **" + " · ".join(footer_bits) + "**"})
-
-    top = []
-    if pings:
-        top.append({"type": 10, "content": pings})
-    top.append({
-        "type": 17,
-        "accent_color": 0xF19DB5,
-        "components": container_children,
-    })
-    return top
-
-
-def send_blog_post(url, pings, i, groups):
-    try:
-        send(url, components=build_blog_components(i, pings))
-    except requests.HTTPError as ex:
-        code = ex.response.status_code if ex.response is not None else 0
-        if code in (400, 403):
-            print(f"[blog] Components V2 rejected ({code}), falling back to legacy embed")
-            send_post(url, pings, build_embed(i, attach=bool(groups)), groups)
-            return
-        raise
-    for idx, g in enumerate(groups, 1):
-        time.sleep(1)
-        try:
-            send(url, None, files=g)
-        except Exception as ex:
-            print(f"[blog] photo batch {idx}/{len(groups)} failed after main message: {ex}")
-
-
 def build_embed(i, attach=False):
     label = LABEL[i["source"]] + (f" · {i['tag']}" if i.get("tag") else "")
     e = {
@@ -956,6 +858,7 @@ def build_embed(i, attach=False):
         e["author"]["icon_url"] = i["icon"]
 
     fields = []
+    photo_count = len(i.get("images") or [])
 
     if i["source"] == "blog":
         who = display_name(i["author"], romaji=i.get("romaji")) if i.get("author") else "Sakurazaka46 Member"
@@ -973,8 +876,9 @@ def build_embed(i, attach=False):
 
         meta_lines = []
         if i.get("ts"):
-            dt_str = dt.datetime.fromisoformat(i["ts"]).strftime("%Y/%m/%d %H:%M JST")
-            meta_lines.append(f"🕒 **{dt_str}**")
+            ts_dt = dt.datetime.fromisoformat(i["ts"])
+            dt_str = ts_dt.strftime("%Y/%m/%d %H:%M JST")
+            meta_lines.append(f"🕒 **{dt_str}** (<t:{int(ts_dt.timestamp())}:R>)")
         if i.get("prev"):
             prev_date, gap = i["prev"]
             meta_lines.append(f"↩️ Last post: **{prev_date}** ({gap})")
@@ -983,8 +887,15 @@ def build_embed(i, attach=False):
             prefix = "\u200b\n" if desc_parts else ""
             desc_parts.append(prefix + "\n".join(meta_lines))
 
-        if desc_parts:
-            e["description"] = "\n".join(desc_parts)[:2000]
+        footer_bits = ["SakuBot"]
+        if photo_count:
+            footer_bits.append(f"{photo_count} photo{'s' if photo_count != 1 else ''}")
+        if i.get("tr"):
+            footer_bits.append("auto-translated")
+        footer_bits.append(f"[Read full post ↗]({i['url']})")
+        desc_parts.append("-# **" + " · ".join(footer_bits) + "**")
+
+        e["description"] = "\n".join(desc_parts)[:2000]
 
         short_flag = {"en": "🇬🇧 EN", "vi": "🇻🇳 VI"}
         for lg, (t, pv) in i.get("tr", {}).items():
@@ -1015,15 +926,12 @@ def build_embed(i, attach=False):
     if kept:
         e["fields"] = kept
 
-    photo_count = len(i.get("images") or [])
-    footer_bits = ["SakuBot"]
-    if i["source"] == "blog" and photo_count:
-        footer_bits.append(f"{photo_count} photo{'s' if photo_count != 1 else ''}")
-    if i.get("tr"):
-        footer_bits.append("auto-translated")
-
-    e["footer"] = {"text": " · ".join(footer_bits)}
-    e["timestamp"] = i.get("ts") or dt.datetime.now(dt.timezone.utc).isoformat()
+    if i["source"] != "blog":
+        footer_bits = ["SakuBot"]
+        if i.get("tr"):
+            footer_bits.append("auto-translated")
+        e["footer"] = {"text": " · ".join(footer_bits)}
+        e["timestamp"] = i.get("ts") or dt.datetime.now(dt.timezone.utc).isoformat()
     return e
 
 
@@ -1155,7 +1063,7 @@ def main():
                 add_translations(i)
                 if src == "blog":
                     groups = prepare_photos(i)
-                    send_blog_post(webhook_for(src), pings_for(i), i, groups)
+                    send_post(webhook_for(src), pings_for(i), build_embed(i, attach=bool(groups)), groups)
                     record_last_blog(i, state)
                 else:
                     send_post(webhook_for(src), pings_for(i), build_embed(i), [])
