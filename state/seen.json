@@ -12,9 +12,17 @@
  },
  "heartbeat": "2026-12",
  "last_blog": {
+  "勝又春": {
+   "date": "2026-12-11",
+   "id": 72130
+  },
   "向井純葉": {
-   "date": "2026-12-08",
-   "id": 72093
+   "date": "2026-12-11",
+   "id": 72125
+  },
+  "山下瞳月": {
+   "date": "2026-12-11",
+   "id": 72133
   },
   "山田桃実": {
    "date": "2026-12-10",
@@ -23,20 +31,24 @@
   "村井優": {
    "date": "2026-12-09",
    "id": 72100
+  },
+  "松田里奈": {
+   "date": "2026-12-11",
+   "id": 72129
   }
  },
  "member_photos": {
   "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
   "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093/400_320_102400.jpg",
   "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02/400_320_102400.jpg",
-  "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d/400_320_102400.jpg",
+  "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d.jpg",
   "向井純葉": "https://sakurazaka46.com/images/14/24d/11122fe2212aa33484139fe7e68e8.jpg",
   "大園玲": "https://sakurazaka46.com/images/14/875/d45491a2b1fc5620c14859c758859/400_320_102400.jpg",
   "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632/400_320_102400.jpg",
   "守屋麗奈": "https://sakurazaka46.com/images/14/7fb/b278deb8d1a8e958f7eb85a7137ec/400_320_102400.jpg",
   "小島凪紗": "https://sakurazaka46.com/images/14/68b/4a226b8766edc8389c2b911c2a3b2/400_320_102400.jpg",
   "小田倉麗奈": "https://sakurazaka46.com/images/14/225/1e264145ebc7cbdd20372b45b5d28/400_320_102400.jpg",
-  "山下瞳月": "https://sakurazaka46.com/images/14/b22/397481cd580ddc74276f5405b9bc8/400_320_102400.jpg",
+  "山下瞳月": "https://sakurazaka46.com/images/14/b22/397481cd580ddc74276f5405b9bc8.jpg",
   "山崎天": "https://sakurazaka46.com/images/14/c31/ce32b08beaae01d45a4df348d5509/400_320_102400.jpg",
   "山川宇衣": "https://sakurazaka46.com/images/14/1dc/e66ab7b6427674ef51699a7e65117/400_320_102400.jpg",
   "山田桃実": "https://sakurazaka46.com/images/14/8a5/1d6030c25a86927625295ca528458.jpg",
@@ -44,7 +56,7 @@
   "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c.jpg",
   "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c/400_320_102400.jpg",
   "松本和子": "https://sakurazaka46.com/images/14/67a/41b41e50ef98ec4b9332cb2a78695/400_320_102400.jpg",
-  "松田里奈": "https://sakurazaka46.com/images/14/d7e/ff291bacda3396d67792cd3daf483/400_320_102400.jpg",
+  "松田里奈": "https://sakurazaka46.com/images/14/d7e/ff291bacda3396d67792cd3daf483.jpg",
   "森田ひかる": "https://sakurazaka46.com/images/14/848/1f5d4c01f201c79e32c0b12bad82e/400_320_102400.jpg",
   "浅井恋乃未": "https://sakurazaka46.com/images/14/d06/e45c5b93cc109e5c8cdd118b0d04d/400_320_102400.jpg",
   "田村保乃": "https://sakurazaka46.com/images/14/090/367c780b126304f4486318677d774/400_320_102400.jpg",
@@ -164,7 +176,11 @@
    "72092",
    "72093",
    "72100",
-   "72116"
+   "72116",
+   "72129",
+   "72130",
+   "72125",
+   "72133"
   ],
   "fcnews": [
    "F02491",
@@ -210,7 +226,8 @@
    "F02519",
    "E00020",
    "F02520",
-   "F02521"
+   "F02521",
+   "F02525"
   ],
   "news": [
    "E00705",
@@ -295,7 +312,9 @@
    "M02261",
    "E00713",
    "E00714",
-   "M02260"
+   "M02260",
+   "E00715",
+   "G00252"
   ],
   "ticket": [
    "16thSG_backslive",
