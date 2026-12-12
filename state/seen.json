@@ -32,9 +32,17 @@
    "date": "2026-12-09",
    "id": 72100
   },
+  "松本和子": {
+   "date": "2026-12-12",
+   "id": 72136
+  },
   "松田里奈": {
    "date": "2026-12-11",
    "id": 72129
+  },
+  "目黒陽色": {
+   "date": "2026-12-12",
+   "id": 72137
   }
  },
  "member_photos": {
@@ -55,13 +63,13 @@
   "幸阪茉里乃": "https://sakurazaka46.com/images/14/9e7/09cd4f14acbfcffa97253e38d07af/400_320_102400.jpg",
   "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c.jpg",
   "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c/400_320_102400.jpg",
-  "松本和子": "https://sakurazaka46.com/images/14/67a/41b41e50ef98ec4b9332cb2a78695/400_320_102400.jpg",
+  "松本和子": "https://sakurazaka46.com/images/14/67a/41b41e50ef98ec4b9332cb2a78695.jpg",
   "松田里奈": "https://sakurazaka46.com/images/14/d7e/ff291bacda3396d67792cd3daf483.jpg",
   "森田ひかる": "https://sakurazaka46.com/images/14/848/1f5d4c01f201c79e32c0b12bad82e/400_320_102400.jpg",
   "浅井恋乃未": "https://sakurazaka46.com/images/14/d06/e45c5b93cc109e5c8cdd118b0d04d/400_320_102400.jpg",
   "田村保乃": "https://sakurazaka46.com/images/14/090/367c780b126304f4486318677d774/400_320_102400.jpg",
   "的野美青": "https://sakurazaka46.com/images/14/650/b20bec41d145f7ef63344791a488f/400_320_102400.jpg",
-  "目黒陽色": "https://sakurazaka46.com/images/14/fa4/1584c23f5577bb13c751292d7fe5f/400_320_102400.jpg",
+  "目黒陽色": "https://sakurazaka46.com/images/14/fa4/1584c23f5577bb13c751292d7fe5f.jpg",
   "石森璃花": "https://sakurazaka46.com/images/14/403/298c88eac80d3660c0bd35300b254/400_320_102400.jpg",
   "稲熊ひな": "https://sakurazaka46.com/images/14/7c9/86cebbd9dbb0bf692804cc1e2f33e/400_320_102400.jpg",
   "藤吉夏鈴": "https://sakurazaka46.com/images/14/cdd/d4fdb82afec99ed613aab6540e6b0/400_320_102400.jpg",
@@ -180,7 +188,9 @@
    "72129",
    "72130",
    "72125",
-   "72133"
+   "72133",
+   "72136",
+   "72137"
   ],
   "fcnews": [
    "F02491",
@@ -227,7 +237,8 @@
    "E00020",
    "F02520",
    "F02521",
-   "F02525"
+   "F02525",
+   "F02522"
   ],
   "news": [
    "E00705",
@@ -315,7 +326,8 @@
    "M02260",
    "E00715",
    "G00252",
-   "S00231"
+   "S00231",
+   "E00716"
   ],
   "ticket": [
    "16thSG_backslive",
