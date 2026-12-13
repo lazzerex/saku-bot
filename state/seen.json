@@ -12,6 +12,10 @@
  },
  "heartbeat": "2026-12",
  "last_blog": {
+  "中川智尋": {
+   "date": "2026-12-13",
+   "id": 72144
+  },
   "勝又春": {
    "date": "2026-12-11",
    "id": 72130
@@ -19,6 +23,10 @@
   "向井純葉": {
    "date": "2026-12-11",
    "id": 72125
+  },
+  "大沼晶保": {
+   "date": "2026-12-13",
+   "id": 72143
   },
   "山下瞳月": {
    "date": "2026-12-11",
@@ -33,8 +41,8 @@
    "id": 72100
   },
   "松本和子": {
-   "date": "2026-12-12",
-   "id": 72136
+   "date": "2026-12-13",
+   "id": 72142
   },
   "松田里奈": {
    "date": "2026-12-12",
@@ -55,12 +63,12 @@
  },
  "member_photos": {
   "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
-  "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093/400_320_102400.jpg",
+  "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093.jpg",
   "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02/400_320_102400.jpg",
   "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d.jpg",
   "向井純葉": "https://sakurazaka46.com/images/14/24d/11122fe2212aa33484139fe7e68e8.jpg",
   "大園玲": "https://sakurazaka46.com/images/14/875/d45491a2b1fc5620c14859c758859/400_320_102400.jpg",
-  "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632/400_320_102400.jpg",
+  "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632.jpg",
   "守屋麗奈": "https://sakurazaka46.com/images/14/7fb/b278deb8d1a8e958f7eb85a7137ec/400_320_102400.jpg",
   "小島凪紗": "https://sakurazaka46.com/images/14/68b/4a226b8766edc8389c2b911c2a3b2/400_320_102400.jpg",
   "小田倉麗奈": "https://sakurazaka46.com/images/14/225/1e264145ebc7cbdd20372b45b5d28/400_320_102400.jpg",
@@ -91,6 +99,7 @@
   "佐藤愛桜": "Sato Neo",
   "勝又春": "Katsumata Haru",
   "向井純葉": "Mukai Itoha",
+  "大沼晶保": "Onuma Akiho",
   "山下瞳月": "Yamashita Shizuki",
   "山田桃実": "Yamada Momomi",
   "幸阪茉里乃": "Kousaka Marino",
@@ -201,7 +210,10 @@
    "72137",
    "72134",
    "72138",
-   "72135"
+   "72135",
+   "72142",
+   "72143",
+   "72144"
   ],
   "fcnews": [
    "F02491",
@@ -249,7 +261,8 @@
    "F02520",
    "F02521",
    "F02525",
-   "F02522"
+   "F02522",
+   "F02523"
   ],
   "news": [
    "E00705",
