@@ -1,11 +1,11 @@
 {
  "digest_date": "2026-12-14",
  "fails": {
-  "blog": 0,
-  "fcnews": 0,
+  "blog": 1,
+  "fcnews": 1,
   "instagram": 4,
-  "news": 0,
-  "ticket": 0,
+  "news": 1,
+  "ticket": 1,
   "tiktok": 4,
   "x": 4,
   "youtube": 0
