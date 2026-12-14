@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import time
+import unicodedata
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import urljoin
@@ -80,6 +81,53 @@ ROMAJI = {
 
 def norm(s):
     return s.replace("﨑", "崎").replace("\u3000", "").replace(" ", "").lower()
+
+
+_STRIP_RE = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00ad\u200b\u200e\u200f\u2060\ufeff\ufffc\ufffd]+")
+
+
+def clean_text(s):
+    if not s:
+        return ""
+    s = _STRIP_RE.sub("", s)
+    s = " ".join(s.split())
+    return s.lstrip("\u200d\ufe0e\ufe0f\u20e3").strip()
+
+
+def _is_ri(ch):
+    return 0x1F1E6 <= ord(ch) <= 0x1F1FF
+
+
+def _is_cluster_ext(ch):
+    o = ord(ch)
+    return (
+        ch == "\u200d"
+        or 0x1F3FB <= o <= 0x1F3FF
+        or 0xE0020 <= o <= 0xE007F
+        or unicodedata.category(ch) in ("Mn", "Mc", "Me")
+    )
+
+
+def truncate(text, limit, ellipsis=""):
+    if not text or len(text) <= limit:
+        return text or ""
+    cut = limit
+    while cut > 0:
+        if _is_cluster_ext(text[cut]) or text[cut - 1] == "\u200d":
+            cut -= 1
+            continue
+        if _is_ri(text[cut - 1]) and _is_ri(text[cut]):
+            ri = 0
+            j = cut - 1
+            while j >= 0 and _is_ri(text[j]):
+                ri += 1
+                j -= 1
+            if ri % 2 == 1:
+                cut -= 1
+                continue
+        break
+    out = text[:cut].rstrip()
+    return (out + ellipsis) if out else (text[:limit].rstrip() + ellipsis)
 
 
 KNOWN = {norm(n) for n in ROSTER}
@@ -161,11 +209,13 @@ def fetch_blog():
         k = next((n for n, x in enumerate(lines) if m.group(1) in x), None)
         after = lines[k + 1:] if k is not None else []
         title, desc = (after[0], after[1]) if len(after) >= 2 else (rest[:60], rest)
+        title = clean_text(title)
+        desc = clean_text(desc)
         box = a.find_parent("li") or a
         img = box.find("img")
         out[m_id.group(1)] = item(
             "blog", m_id.group(1), f"{name}: {title}", urljoin(BASE, a["href"]), name, None,
-            author=name, desc=desc[:BLOG_PREVIEW], tag=fmt_date(m.group(1)),
+            author=name, desc=truncate(desc, BLOG_PREVIEW, "…") if desc else None, tag=fmt_date(m.group(1)),
         )
         out[m_id.group(1)]["title_raw"] = title
         out[m_id.group(1)]["icon"] = urljoin(BASE, img["src"]) if img and img.get("src") else None
@@ -186,7 +236,7 @@ def fetch_month_list(kind, frag, id_re):
             m_id = re.search(id_re, a["href"])
             if not m_id or m_id.group(1) in out:
                 continue
-            flat = " ".join(a.get_text(" ", strip=True).split())
+            flat = clean_text(a.get_text(" ", strip=True))
             m = NEWS_RE.match(flat)
             cat, date, title = (m["cat"], m["date"], m["title"]) if m else (None, None, flat)
             out[m_id.group(1)] = item(
@@ -216,7 +266,7 @@ def fetch_ticket():
         m_id = re.search(r"/ticket/detail/([^/?#]+)", a["href"])
         if not m_id or m_id.group(1) in out:
             continue
-        flat = " ".join(a.get_text(" ", strip=True).split())
+        flat = clean_text(a.get_text(" ", strip=True))
         m = TICKET_RE.match(flat)
         date, title = (m["date"], m["title"]) if m else (None, flat)
         out[m_id.group(1)] = item("ticket", m_id.group(1), title, urljoin(BASE, a["href"]), tag=date)
@@ -382,7 +432,7 @@ def fetch_hub(src):
             for e in feed.entries[:10]:
                 summ = e.get("summary", "")
                 m = re.search(r'<img[^>]+src="([^"]+)"', summ)
-                title = BeautifulSoup(e.get("title") or summ, "html.parser").get_text(" ", strip=True)[:200]
+                title = truncate(clean_text(BeautifulSoup(e.get("title") or summ, "html.parser").get_text(" ", strip=True)), 200)
                 out.append(item(src, e.get("id") or e.link, title, e.link, title, m.group(1) if m else None))
         except Exception as ex:
             errors.append(f"{p}: {ex}")
@@ -521,7 +571,8 @@ def body_lines(url, title):
     root = soup.body or soup
     for t in root(["script", "style"]):
         t.decompose()
-    lines = [x.strip() for x in root.get_text("\n").split("\n") if x.strip()]
+    lines = [clean_text(x) for x in root.get_text("\n").split("\n")]
+    lines = [x for x in lines if x]
     key = norm(title)
     start = next((n for n, x in enumerate(lines) if norm(x) == key), None)
     if start is None:
@@ -547,7 +598,7 @@ def preview_from(lines, limit):
         n += len(x)
         if n >= limit:
             break
-    return " ".join(out)[:limit]
+    return truncate(" ".join(out), limit)
 
 
 def extract_sections(lines):
@@ -658,7 +709,7 @@ def enrich_blog(i, state):
             break
 
     if h1 is not None:
-        raw_title = " ".join(h1.get_text().split())
+        raw_title = clean_text(h1.get_text())
         i["title_raw"] = raw_title if raw_title else None
     else:
         i["title_raw"] = None
@@ -683,9 +734,11 @@ def enrich_blog(i, state):
         body_copy = BeautifulSoup(str(article), "html.parser")
         for tag in body_copy(["script", "style"]):
             tag.decompose()
-        body_text = " ".join(body_copy.get_text(" ", strip=True).split())
+        body_text = clean_text(body_copy.get_text(" ", strip=True))
         if body_text:
-            i["preview"] = body_text[:BLOG_PREVIEW].rstrip() + ("…" if len(body_text) > BLOG_PREVIEW else "")
+            i["preview"] = truncate(body_text, BLOG_PREVIEW, "…")
+        else:
+            i["preview"] = None
 
     ts = None
     foot_date = soup.select_one(".blog-foot .date") or soup.select_one(".blog-foot")
@@ -907,7 +960,7 @@ def build_embed(i, attach=False):
 
     else:
         if i.get("preview"):
-            e["description"] = i["preview"][:1000]
+            e["description"] = truncate(i["preview"], 1000)
         for lg, (t, pv) in i.get("tr", {}).items():
             val = "\n".join(x for x in (f"**{t}**" if t else None, pv) if x)
             fields.append({"name": FLAG[lg], "value": val[:1024], "inline": pv is None})
