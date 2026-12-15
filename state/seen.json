@@ -1,11 +1,11 @@
 {
- "digest_date": "2026-12-14",
+ "digest_date": "2026-12-15",
  "fails": {
-  "blog": 1,
-  "fcnews": 1,
+  "blog": 0,
+  "fcnews": 0,
   "instagram": 4,
-  "news": 1,
-  "ticket": 1,
+  "news": 0,
+  "ticket": 0,
   "tiktok": 4,
   "x": 4,
   "youtube": 0
@@ -15,6 +15,10 @@
   "中川智尋": {
    "date": "2026-12-13",
    "id": 72144
+  },
+  "佐藤愛桜": {
+   "date": "2026-12-14",
+   "id": 72160
   },
   "勝又春": {
    "date": "2026-12-14",
@@ -65,8 +69,8 @@
    "id": 72155
   },
   "稲熊ひな": {
-   "date": "2026-12-12",
-   "id": 72135
+   "date": "2026-12-14",
+   "id": 72158
   },
   "遠藤理子": {
    "date": "2026-12-14",
@@ -76,7 +80,7 @@
  "member_photos": {
   "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
   "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093.jpg",
-  "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02/400_320_102400.jpg",
+  "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02.jpg",
   "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d.jpg",
   "向井純葉": "https://sakurazaka46.com/images/14/24d/11122fe2212aa33484139fe7e68e8.jpg",
   "大園玲": "https://sakurazaka46.com/images/14/875/d45491a2b1fc5620c14859c758859/400_320_102400.jpg",
@@ -227,7 +231,12 @@
    "72143",
    "72144",
    "72153",
-   "72154"
+   "72154",
+   "72155",
+   "72156",
+   "72157",
+   "72158",
+   "72160"
   ],
   "fcnews": [
    "F02491",
@@ -278,7 +287,9 @@
    "F02522",
    "F02523",
    "F02524",
-   "F02517"
+   "F02517",
+   "F02526",
+   "F02527"
   ],
   "news": [
    "E00705",
@@ -368,7 +379,9 @@
    "G00252",
    "S00231",
    "E00716",
-   "E00717"
+   "E00717",
+   "M02267",
+   "M02262"
   ],
   "ticket": [
    "16thSG_backslive",
