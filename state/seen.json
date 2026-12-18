@@ -13,8 +13,8 @@
  "heartbeat": "2026-12",
  "last_blog": {
   "中川智尋": {
-   "date": "2026-12-13",
-   "id": 72144
+   "date": "2026-12-18",
+   "id": 72192
   },
   "佐藤愛桜": {
    "date": "2026-12-14",
@@ -32,6 +32,10 @@
    "date": "2026-12-13",
    "id": 72143
   },
+  "小田倉麗奈": {
+   "date": "2026-12-18",
+   "id": 72191
+  },
   "山下瞳月": {
    "date": "2026-12-11",
    "id": 72133
@@ -41,8 +45,8 @@
    "id": 72154
   },
   "幸阪茉里乃": {
-   "date": "2026-12-14",
-   "id": 72153
+   "date": "2026-12-18",
+   "id": 72193
   },
   "村井優": {
    "date": "2026-12-09",
@@ -57,8 +61,8 @@
    "id": 72138
   },
   "浅井恋乃未": {
-   "date": "2026-12-12",
-   "id": 72134
+   "date": "2026-12-18",
+   "id": 72188
   },
   "目黒陽色": {
    "date": "2026-12-12",
@@ -87,7 +91,7 @@
   "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632.jpg",
   "守屋麗奈": "https://sakurazaka46.com/images/14/7fb/b278deb8d1a8e958f7eb85a7137ec/400_320_102400.jpg",
   "小島凪紗": "https://sakurazaka46.com/images/14/68b/4a226b8766edc8389c2b911c2a3b2/400_320_102400.jpg",
-  "小田倉麗奈": "https://sakurazaka46.com/images/14/225/1e264145ebc7cbdd20372b45b5d28/400_320_102400.jpg",
+  "小田倉麗奈": "https://sakurazaka46.com/images/14/225/1e264145ebc7cbdd20372b45b5d28.jpg",
   "山下瞳月": "https://sakurazaka46.com/images/14/b22/397481cd580ddc74276f5405b9bc8.jpg",
   "山崎天": "https://sakurazaka46.com/images/14/c31/ce32b08beaae01d45a4df348d5509/400_320_102400.jpg",
   "山川宇衣": "https://sakurazaka46.com/images/14/1dc/e66ab7b6427674ef51699a7e65117/400_320_102400.jpg",
@@ -116,6 +120,7 @@
   "勝又春": "Katsumata Haru",
   "向井純葉": "Mukai Itoha",
   "大沼晶保": "Onuma Akiho",
+  "小田倉麗奈": "Odakura Reina",
   "山下瞳月": "Yamashita Shizuki",
   "山田桃実": "Yamada Momomi",
   "幸阪茉里乃": "Kousaka Marino",
@@ -237,7 +242,11 @@
    "72157",
    "72158",
    "72160",
-   "72189"
+   "72189",
+   "72188",
+   "72191",
+   "72192",
+   "72193"
   ],
   "fcnews": [
    "F02491",
@@ -294,7 +303,8 @@
    "F02528",
    "F02529",
    "F02530",
-   "F02531"
+   "F02531",
+   "F02532"
   ],
   "news": [
    "E00705",
@@ -392,7 +402,11 @@
    "E00718",
    "M02256",
    "G00253",
-   "O100110"
+   "O100110",
+   "S00233",
+   "G00254",
+   "G00255",
+   "M02268"
   ],
   "ticket": [
    "16thSG_backslive",
@@ -461,7 +475,8 @@
    "yt:video:oDi_tcCuDrA",
    "yt:video:eE-X-BdCS3c",
    "yt:video:WNhVvUSer2M",
-   "yt:video:pA2N14aCl2U"
+   "yt:video:pA2N14aCl2U",
+   "yt:video:rlIV3eLfntk"
   ]
  },
  "yt_ids": {
