@@ -12,6 +12,10 @@
  },
  "heartbeat": "2026-12",
  "last_blog": {
+  "中嶋優月": {
+   "date": "2026-12-20",
+   "id": 72201
+  },
   "中川智尋": {
    "date": "2026-12-18",
    "id": 72192
@@ -82,7 +86,7 @@
   }
  },
  "member_photos": {
-  "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd/400_320_102400.jpg",
+  "中嶋優月": "https://sakurazaka46.com/images/14/eb0/302a5aabebbb5706aef96e39371cd.jpg",
   "中川智尋": "https://sakurazaka46.com/images/14/6e2/6dd28e9796fbf681a1ff873cc2093.jpg",
   "佐藤愛桜": "https://sakurazaka46.com/images/14/067/b19bbf4fd6c6ae45fb1730b859d02.jpg",
   "勝又春": "https://sakurazaka46.com/images/14/6b1/2d37577da0937e121d6cd9d5fe89d.jpg",
@@ -115,6 +119,7 @@
  },
  "photos_day": "2026-11-19",
  "romaji": {
+  "中嶋優月": "Nakashima Yuzuki",
   "中川智尋": "Nakagawa Chihiro",
   "佐藤愛桜": "Sato Neo",
   "勝又春": "Katsumata Haru",
@@ -248,7 +253,8 @@
    "72192",
    "72193",
    "72197",
-   "72198"
+   "72198",
+   "72201"
   ],
   "fcnews": [
    "F02491",
