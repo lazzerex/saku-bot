@@ -17,12 +17,12 @@
    "id": 72201
   },
   "中川智尋": {
-   "date": "2026-12-18",
-   "id": 72192
+   "date": "2026-12-23",
+   "id": 72277
   },
   "佐藤愛桜": {
-   "date": "2026-12-14",
-   "id": 72160
+   "date": "2026-12-23",
+   "id": 72272
   },
   "勝又春": {
    "date": "2026-12-22",
@@ -33,8 +33,12 @@
    "id": 72125
   },
   "大沼晶保": {
-   "date": "2026-12-13",
-   "id": 72143
+   "date": "2026-12-23",
+   "id": 72278
+  },
+  "小島凪紗": {
+   "date": "2026-12-23",
+   "id": 72276
   },
   "小田倉麗奈": {
    "date": "2026-12-18",
@@ -45,8 +49,8 @@
    "id": 72133
   },
   "山崎天": {
-   "date": "2026-12-22",
-   "id": 72259
+   "date": "2026-12-23",
+   "id": 72279
   },
   "山川宇衣": {
    "date": "2026-12-23",
@@ -110,7 +114,7 @@
   "大園玲": "https://sakurazaka46.com/images/14/875/d45491a2b1fc5620c14859c758859/400_320_102400.jpg",
   "大沼晶保": "https://sakurazaka46.com/images/14/30e/11ca42ed41f265391a1355c538632.jpg",
   "守屋麗奈": "https://sakurazaka46.com/images/14/7fb/b278deb8d1a8e958f7eb85a7137ec/400_320_102400.jpg",
-  "小島凪紗": "https://sakurazaka46.com/images/14/68b/4a226b8766edc8389c2b911c2a3b2/400_320_102400.jpg",
+  "小島凪紗": "https://sakurazaka46.com/images/14/68b/4a226b8766edc8389c2b911c2a3b2.jpg",
   "小田倉麗奈": "https://sakurazaka46.com/images/14/225/1e264145ebc7cbdd20372b45b5d28.jpg",
   "山下瞳月": "https://sakurazaka46.com/images/14/b22/397481cd580ddc74276f5405b9bc8.jpg",
   "山崎天": "https://sakurazaka46.com/images/14/c31/ce32b08beaae01d45a4df348d5509.jpg",
@@ -141,6 +145,7 @@
   "勝又春": "Katsumata Haru",
   "向井純葉": "Mukai Itoha",
   "大沼晶保": "Onuma Akiho",
+  "小島凪紗": "Kojima Nagisa",
   "小田倉麗奈": "Odakura Reina",
   "山下瞳月": "Yamashita Shizuki",
   "山崎天": "Yamasaki Ten",
@@ -283,7 +288,12 @@
    "72259",
    "72260",
    "72261",
-   "72262"
+   "72262",
+   "72272",
+   "72276",
+   "72277",
+   "72278",
+   "72279"
   ],
   "fcnews": [
    "F02491",
@@ -451,7 +461,8 @@
    "E00720",
    "M02269",
    "M02266",
-   "M02270"
+   "M02270",
+   "G00256"
   ],
   "ticket": [
    "16thSG_backslive",
