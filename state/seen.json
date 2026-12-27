@@ -49,8 +49,8 @@
    "id": 72310
   },
   "山崎天": {
-   "date": "2026-12-25",
-   "id": 72312
+   "date": "2026-12-27",
+   "id": 72328
   },
   "山川宇衣": {
    "date": "2026-12-25",
@@ -68,13 +68,17 @@
    "date": "2026-12-09",
    "id": 72100
   },
+  "村山美羽": {
+   "date": "2026-12-27",
+   "id": 72323
+  },
   "松本和子": {
    "date": "2026-12-25",
    "id": 72309
   },
   "松田里奈": {
-   "date": "2026-12-24",
-   "id": 72293
+   "date": "2026-12-27",
+   "id": 72331
   },
   "森田ひかる": {
    "date": "2026-12-25",
@@ -126,7 +130,7 @@
   "山田桃実": "https://sakurazaka46.com/images/14/8a5/1d6030c25a86927625295ca528458.jpg",
   "幸阪茉里乃": "https://sakurazaka46.com/images/14/9e7/09cd4f14acbfcffa97253e38d07af.jpg",
   "村井優": "https://sakurazaka46.com/images/14/ebd/9cfd8d5056fb9f34ba9214615a85c.jpg",
-  "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c/400_320_102400.jpg",
+  "村山美羽": "https://sakurazaka46.com/images/14/454/0b264cdd8aec47829d446cc154b7c.jpg",
   "松本和子": "https://sakurazaka46.com/images/14/67a/41b41e50ef98ec4b9332cb2a78695.jpg",
   "松田里奈": "https://sakurazaka46.com/images/14/d7e/ff291bacda3396d67792cd3daf483.jpg",
   "森田ひかる": "https://sakurazaka46.com/images/14/848/1f5d4c01f201c79e32c0b12bad82e.jpg",
@@ -320,7 +324,10 @@
    "72306",
    "72309",
    "72301",
-   "72302"
+   "72302",
+   "72323",
+   "72328",
+   "72331"
   ],
   "fcnews": [
    "F02491",
