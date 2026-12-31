@@ -1,5 +1,5 @@
 {
- "digest_date": "2026-12-30",
+ "digest_date": "2026-12-31",
  "fails": {
   "blog": 0,
   "fcnews": 0,
@@ -109,8 +109,8 @@
    "id": 72386
   },
   "遠藤理子": {
-   "date": "2026-12-25",
-   "id": 72294
+   "date": "2026-12-31",
+   "id": 72391
   }
  },
  "member_photos": {
@@ -350,7 +350,8 @@
    "72369",
    "72385",
    "72386",
-   "72388"
+   "72388",
+   "72391"
   ],
   "fcnews": [
    "F02491",
@@ -414,7 +415,8 @@
    "F02537",
    "F02535",
    "F02514",
-   "F02538"
+   "F02538",
+   "F02539"
   ],
   "news": [
    "E00705",
@@ -607,7 +609,8 @@
    "yt:video:NYU1BbflHNo",
    "yt:video:ImIQkJK2NKU",
    "yt:video:_kA9DcTVtqA",
-   "yt:video:CXIqLfaDypk"
+   "yt:video:CXIqLfaDypk",
+   "yt:video:65rMwvqop3I"
   ]
  },
  "yt_ids": {
